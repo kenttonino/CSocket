@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <strings.h>
+#include <string.h>
 #include <sys/socket.h>
 #include <sys/types.h>
 #include <netinet/in.h>
@@ -13,7 +13,10 @@
 int main() {
   int socket_file_descriptor;
   int connection_file_descriptor;
+  ssize_t value_read;
   socklen_t socket_length;
+  char buffer[1024] = { 0 };
+  char* hello = "Hello from server";
   SocketAddressV4 server_address;
   SocketAddressV4 cli;
 
@@ -49,7 +52,11 @@ int main() {
     printf("Server accept client connection.\n");
   }
 
-  chat(socket_file_descriptor);
+  chat(connection_file_descriptor);
+  value_read = read(connection_file_descriptor, buffer, 1024 - 1);
+  buffer[value_read] = '\0';
+  send(connection_file_descriptor, hello, strlen(hello), 0);
+  close(connection_file_descriptor);
   close(socket_file_descriptor);
 
   return 0;
