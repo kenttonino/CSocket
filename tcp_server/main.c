@@ -24,7 +24,7 @@ int main() {
   socket_server_binding(socket_file_descriptor, server_address);
 
   // Server ready to listen.
-  int listen_check = listen(socket_file_descriptor, 5);
+  int listen_check = listen(socket_file_descriptor, 3);
   if (listen_check != 0) {
     printf("Server listen failed. \n");
     exit(0);
