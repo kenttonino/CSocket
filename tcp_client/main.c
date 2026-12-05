@@ -30,11 +30,19 @@ int main() {
     return -1;
   }
 
-  // Send an input to the server.
   char* client_input = malloc(sizeof(char) * 1024);
-  printf("To Server: ");
-  scanf("%s", client_input);
-  send(client_file_descriptor, client_input, strlen(client_input), 0);
+  for (;;) {
+    // Send an input to the server.
+    printf("(Me): ");
+    scanf("%s", client_input);
+    send(client_file_descriptor, client_input, strlen(client_input), 0);
+
+    // Reset the client_input variable.
+    read(client_file_descriptor, client_input, sizeof(client_input) - 1);
+    printf("(Server): %s", client_input);
+    memset(client_input, 0, sizeof(char) * 1024);
+  }
+
 
   // Close the client connection to server, and free all memories.
   close(client_file_descriptor);
