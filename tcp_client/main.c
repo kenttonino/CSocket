@@ -40,7 +40,6 @@ int main() {
     // Reset the client_input variable.
     read(client_file_descriptor, client_input, sizeof(client_input) - 1);
     printf("(Server): %s", client_input);
-    memset(client_input, 0, sizeof(char) * 1024);
   }
 
 
