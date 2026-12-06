@@ -16,9 +16,9 @@ void chat(int socket_file_descriptor) {
     // Read each character in stdin and stop when its a newline.
     while ((max_buffer[num_char++] = getchar()) != '\n');
 
-    write(socket_file_descriptor, max_buffer, sizeof(max_buffer));
+    write(socket_file_descriptor, max_buffer, sizeof(max_buffer) - 1);
     bzero(max_buffer, sizeof(max_buffer));
-    read(socket_file_descriptor, max_buffer, sizeof(max_buffer));
+    read(socket_file_descriptor, max_buffer, sizeof(max_buffer) - 1);
     printf("From Server: %s", max_buffer);
 
     if ((strncmp(max_buffer, "exit", 4)) == 0) {
