@@ -1,7 +1,6 @@
 ## Description
 
 > - Learning Socket programming in C.
-> - I based this implementation online, you can refer on the [docs](./docs).
 
 <br />
 <br />
