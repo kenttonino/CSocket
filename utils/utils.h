@@ -21,5 +21,6 @@ typedef struct sockaddr SocketAddress;
 /* ---------------- */
 extern void add_new_line(int num_lines);
 extern void log_info(char* message);
+extern void log_error(char* message);
 
 #endif

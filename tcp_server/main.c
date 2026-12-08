@@ -32,7 +32,7 @@ int main() {
   // Server ready to listen.
   int listen_check = listen(server_file_descriptor, 3);
   if (listen_check != 0) {
-    printf("Server listen failed. \n");
+    log_error("Server listening failed.");
     exit(0);
   } else {
     SocketAddressV4 internet_socket_address;
@@ -52,13 +52,10 @@ int main() {
   socklen_t socket_length = sizeof(client_address);
   client_file_descriptor = accept(server_file_descriptor, (SocketAddress*)&client_address, &socket_length);
   if (client_file_descriptor < 0) {
-    printf("Server accept failed.");
-    add_new_line(1);
+    log_error("Server failed to accept client connection request.");
     exit(0);
   } else {
-    printf("Client File Descriptor: %d", client_file_descriptor);
-    add_new_line(1);
-    printf("Server accept client connection.");
+    log_info("Server accept client connection successfully.");
     add_new_line(2);
   }
 
