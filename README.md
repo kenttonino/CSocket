@@ -10,6 +10,7 @@
 
 ## Local Development
 
+> - Just a heads up, I'm using Debian Linux during the development and testing of this project.
 > - Make sure you installed required tools `GCC`, `Makefile` and `Valgrind`.
 > - Below are the commands to run this project.
 
