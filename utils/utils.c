@@ -7,6 +7,6 @@ void add_new_line(int num_lines) {
   }
 }
 
-void text_info(char* text) {
-  printf("%sinfo ->%s %s", BLUE, RESET, text);
+void log_info(char* message) {
+  printf("%s[ info ]%s %s", BLUE, RESET, message);
 }

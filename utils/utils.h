@@ -20,6 +20,6 @@ typedef struct sockaddr SocketAddress;
 /* Helper Functions */
 /* ---------------- */
 extern void add_new_line(int num_lines);
-extern void text_info(char* message);
+extern void log_info(char* message);
 
 #endif

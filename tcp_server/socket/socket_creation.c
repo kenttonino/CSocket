@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/socket.h>
-#include "../display/display.h"
+#include "../../utils/utils.h"
 
 int socket_creation(void) {
   int socket_file_descriptor;

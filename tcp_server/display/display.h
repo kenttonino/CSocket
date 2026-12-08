@@ -3,6 +3,5 @@
 #include <stdint.h>
 
 extern void log_description(void);
-extern void log_info(char* message);
 
 #endif
