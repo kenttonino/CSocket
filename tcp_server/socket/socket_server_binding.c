@@ -4,6 +4,7 @@
 #include <strings.h>
 #include <sys/socket.h>
 #include "../../utils/utils.h"
+#include "../display/display.h"
 
 void socket_server_binding(int socket_file_descriptor, SocketAddressV4 server_address) {
   bzero(&server_address, sizeof(server_address));
@@ -23,6 +24,6 @@ void socket_server_binding(int socket_file_descriptor, SocketAddressV4 server_ad
     printf("Socket binding failed. \n");
     exit(0);
   } else {
-    printf("Socket binding success. \n");
+    log_info("Socket bind successfully.");
   }
 }

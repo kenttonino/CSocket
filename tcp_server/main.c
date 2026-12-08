@@ -8,8 +8,14 @@
 #include "./socket/socket.h"
 #include "../utils/utils.h"
 #include "./chat/chat.h"
+#include "./display/display.h"
 
 int main() {
+  system("clear");
+  add_new_line(1);
+  log_description();
+  add_new_line(2);
+
   int server_file_descriptor;
   int client_file_descriptor;
   SocketAddressV4 server_address;
@@ -17,9 +23,11 @@ int main() {
 
   // Socket creation.
   server_file_descriptor = socket_creation();
+  add_new_line(1);
 
   // Assign the IP & Port.
   socket_server_binding(server_file_descriptor, server_address);
+  add_new_line(1);
 
   // Server ready to listen.
   int listen_check = listen(server_file_descriptor, 3);
@@ -33,7 +41,10 @@ int main() {
     if (getsockname(server_file_descriptor, (struct sockaddr*)&internet_socket_address, &internet_socket_address_len)) {
       perror("getsockname");
     } else {
-      printf("Server listening at port %d. \n", internet_socket_address.sin_port);
+      static char port_message[1000];
+      sprintf(port_message, "Server is listening at port %d", internet_socket_address.sin_port);
+      log_info(port_message);
+      add_new_line(1);
     }
   }
 

@@ -13,15 +13,14 @@ build-client:
 	${CXX} ${WARNINGS} ${HEADERS_GLOBAL} ./tcp_client/main.c ${SOURCE_GLOBAL} -o ./build/tcp_client
 run-client: build-client
 	clear
-	./build/tcp_client
+	valgrind --leak-check=full --leak-resolution=high --track-origins=yes -s ./build/tcp_client
 
 # ---------------------------------------- #
 # Source files and headers for TCP server. #
 # ---------------------------------------- #
-HEADERS_TCP_SERVER = ${HEADERS_GLOBAL} -I${PATH_PWD}/tcp_server/socket -I${PATH_CWD}/tcp_server/chat
-SOURCE_TCP_SERVER = ${SOURCE_GLOBAL} ${wildcard ./tcp_server/socket/*.c} ${wildcard ./tcp_server/chat/*.c}
+HEADERS_TCP_SERVER = ${HEADERS_GLOBAL} -I${PATH_PWD}/tcp_server/socket -I${PATH_CWD}/tcp_server/chat -I${PATH_CWD}/display
+SOURCE_TCP_SERVER = ${SOURCE_GLOBAL} ${wildcard ./tcp_server/socket/*.c} ${wildcard ./tcp_server/chat/*.c} ${wildcard ./tcp_server/display/*.c}
 build-server:
 	${CXX} ${WARNINGS} ${HEADERS_TCP_SERVER} ./tcp_server/main.c ${SOURCE_TCP_SERVER} -o ./build/tcp_server
 run-server: build-server
-	clear
 	valgrind --leak-check=full --leak-resolution=high --track-origins=yes -s ./build/tcp_server
