@@ -13,7 +13,7 @@
 int main() {
   system("clear");
   add_new_line(1);
-  log_description();
+  display_description();
   add_new_line(2);
 
   int server_file_descriptor;

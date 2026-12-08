@@ -2,6 +2,6 @@
 #define DISPLAY_H
 #include <stdint.h>
 
-extern void log_description(void);
+extern void display_description(void);
 
 #endif
