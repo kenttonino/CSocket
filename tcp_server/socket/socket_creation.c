@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include <stdlib.h>
 #include <sys/socket.h>
 #include "../../utils/utils.h"
@@ -11,8 +10,9 @@ int socket_creation(void) {
   // 0 = No protocol is specified, choose automatically.
   socket_file_descriptor = socket(AF_INET, SOCK_STREAM, 0);
   if (socket_file_descriptor == -1) {
-    printf("Socket failed creation. \n");
-    exit(0);
+    log_error("Socket failed creation.");
+    add_new_line(1);
+    exit(1);
   } else {
     log_info("Socket created successfully.");
   }

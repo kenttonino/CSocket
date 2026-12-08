@@ -20,8 +20,9 @@ void socket_server_binding(int socket_file_descriptor, SocketAddressV4 server_ad
       sizeof(server_address)
   );
   if (bind_check != 0) {
-    printf("Socket binding failed. \n");
-    exit(0);
+    log_error("Socker binding failed. ");
+    add_new_line(1);
+    exit(1);
   } else {
     log_info("Socket bind successfully.");
   }
