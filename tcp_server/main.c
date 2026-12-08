@@ -6,17 +6,15 @@
 #include <netdb.h>
 #include <unistd.h>
 #include "./socket/socket.h"
-#include "./utils/utils.h"
+#include "../utils/utils.h"
 #include "./chat/chat.h"
 
 int main() {
   int server_file_descriptor;
   int client_file_descriptor;
-  ssize_t value_read;
   socklen_t socket_length;
-  char buffer[1024] = { 0 };
   SocketAddressV4 server_address;
-  SocketAddressV4 cli;
+  SocketAddressV4 client_address;
 
   // Socket creation.
   server_file_descriptor = socket_creation();
@@ -41,25 +39,25 @@ int main() {
   }
 
   // Accept data packet from clients.
-  socket_length = sizeof(cli);
-  client_file_descriptor = accept(server_file_descriptor, (SocketAddress*)&cli, &socket_length);
+  client_file_descriptor = accept(server_file_descriptor, (SocketAddress*)&client_address, &socket_length);
   if (client_file_descriptor < 0) {
-    printf("Server accept failed. \n");
+    printf("Server accept failed.");
+    add_new_line(1);
     exit(0);
   } else {
-    printf("Server accept client connection.\n");
+    printf("Client File Descriptor: %d", client_file_descriptor);
+    add_new_line(1);
+    printf("Server accept client connection.");
+    add_new_line(2);
   }
 
-  // Read the message of TCP client.
-  value_read = read(client_file_descriptor, buffer, 1024 - 1);
-  buffer[value_read] = '\0';
-  printf("From CLient: %s\n", buffer);
 
   // Sent message to the client.
   chat(client_file_descriptor);
 
+  // Close all file descriptor.
   close(server_file_descriptor);
-  close(server_file_descriptor);
+  close(client_file_descriptor);
 
   return 0;
 }

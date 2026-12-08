@@ -12,7 +12,7 @@ int main() {
   SocketAddressV4 server_address;
 
   if ((client_file_descriptor = socket(AF_INET, SOCK_STREAM, 0)) < 0) {
-    printf("\n Socket creation error. \n");
+    printf("Socket creation error.");
     return -1;
   }
 
@@ -20,31 +20,39 @@ int main() {
   server_address.sin_port = PORT;
 
   if (inet_pton(AF_INET, "127.0.0.1", &server_address.sin_addr) <= 0) {
-    printf("\nAddress not supported.");
+    printf("Address not supported.");
     return -1;
   }
 
   status = connect(client_file_descriptor, (SocketAddress*)&server_address, sizeof(server_address));
   if (status < 0) {
-    printf("\nConnection failed.\n");
+    printf("Connection failed.");
     return -1;
+  } else {
+    // 0 -> Success
+    // -1 -> Failed
+    printf("Client successfully connect to server: %d", status);
+    add_new_line(2);
   }
 
-  char* client_input = malloc(sizeof(char) * 1024);
+  char* client_message = malloc(sizeof(char) * 1024);
+  char* server_message = malloc(sizeof(char) * 1024);
   for (;;) {
     // Send an input to the server.
     printf("(Me): ");
-    scanf("%s", client_input);
-    send(client_file_descriptor, client_input, strlen(client_input), 0);
+    fgets(client_message, sizeof(char) * 1024, stdin);
+    send(client_file_descriptor, client_message, strlen(client_message), 0);
 
     // Reset the client_input variable.
-    read(client_file_descriptor, client_input, sizeof(client_input) - 1);
-    printf("(Server): %s", client_input);
+    read(client_file_descriptor, server_message, sizeof(char) * 1024);
+    printf("Server: %s", server_message);
+    add_new_line(1);
   }
 
 
   // Close the client connection to server, and free all memories.
+  free(client_message);
+  free(server_message);
   close(client_file_descriptor);
-  free(client_input);
   return 0;
 }

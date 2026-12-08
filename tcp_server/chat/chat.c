@@ -1,29 +1,31 @@
 #include <stdio.h>
-#include <strings.h>
 #include <string.h>
+#include <stdlib.h>
 #include <unistd.h>
-#include "../utils/utils.h"
+#include "../../utils/utils.h"
 
-void chat(int socket_file_descriptor) {
-  char max_buffer[MAX_BUFFER];
-  int num_char;
+void chat(int client_file_descriptor) {
+  char* client_message = malloc(sizeof(char) * 1024);
+  char* server_message = malloc(sizeof(char) * 1024);
 
   for (;;) {
-    bzero(max_buffer, sizeof(max_buffer));
-    printf("Enter the string: ");
-    num_char = 0;
+    // Read the message of TCP client.
+    read(client_file_descriptor, client_message, sizeof(char) * 1024);
+    printf("Client: %s", client_message);
 
-    // Read each character in stdin and stop when its a newline.
-    while ((max_buffer[num_char++] = getchar()) != '\n');
+    // Get input message of server.
+    printf("(Me): ");
+    fgets(server_message, sizeof(char) * 1024, stdin);
+    add_new_line(1);
 
-    write(socket_file_descriptor, max_buffer, sizeof(max_buffer) - 1);
-    bzero(max_buffer, sizeof(max_buffer));
-    read(socket_file_descriptor, max_buffer, sizeof(max_buffer) - 1);
-    printf("From Server: %s", max_buffer);
+    // Write the server message to the client.
+    write(client_file_descriptor, server_message, sizeof(char) * 1024);
 
-    if ((strncmp(max_buffer, "exit", 4)) == 0) {
-      printf("Client Exit. \n");
-      break;
-    }
+    // Reset the messages.
+    memset(client_message, 0, sizeof(char) * 1024);
+    memset(server_message, 0, sizeof(char) * 1024);
   }
+
+  free(client_message);
+  free(server_message);
 }

@@ -1,6 +1,8 @@
 CXX = gcc -std=gnu11
 WARNINGS = -Werror -Wfatal-errors -Wpedantic -Wall -Wextra
 PATH_PWD = ${shell pwd}
+HEADERS_GLOBAL = -I${PATH_HOME}/utils
+SOURCE_GLOBAL = ${wildcard ./utils/*.c}
 
 .PHONY: build-client run-client build-server run-server
 
@@ -8,16 +10,18 @@ PATH_PWD = ${shell pwd}
 # Source files and headers for TCP Client #
 # --------------------------------------- #
 build-client:
-	${CXX} ${WARNINGS} ./tcp_client/main.c -o ./build/tcp_client
+	${CXX} ${WARNINGS} ${HEADERS_GLOBAL} ./tcp_client/main.c ${SOURCE_GLOBAL} -o ./build/tcp_client
 run-client: build-client
+	clear
 	./build/tcp_client
 
 # ---------------------------------------- #
 # Source files and headers for TCP server. #
 # ---------------------------------------- #
-HEADERS_TCP_SERVER = -I${PATH_HOME}/tcp_server/utils -I${PATH_PWD}/tcp_server/socket -I${PATH_CWD}/tcp_server/chat
-SOURCE_TCP_SERVER = ${wildcard ./tcp_server/utils/*.c} ${wildcard ./tcp_server/socket/*.c} ${wildcard ./tcp_server/chat/*.c}
+HEADERS_TCP_SERVER = ${HEADERS_GLOBAL} -I${PATH_PWD}/tcp_server/socket -I${PATH_CWD}/tcp_server/chat
+SOURCE_TCP_SERVER = ${SOURCE_GLOBAL} ${wildcard ./tcp_server/socket/*.c} ${wildcard ./tcp_server/chat/*.c}
 build-server:
 	${CXX} ${WARNINGS} ${HEADERS_TCP_SERVER} ./tcp_server/main.c ${SOURCE_TCP_SERVER} -o ./build/tcp_server
 run-server: build-server
+	clear
 	./build/tcp_server
