@@ -15,4 +15,9 @@
 typedef struct sockaddr_in SocketAddressV4;
 typedef struct sockaddr SocketAddress;
 
+/* ---------------- */
+/* Helper Functions */
+/* ---------------- */
+extern void add_new_line(int num_lines);
+
 #endif
