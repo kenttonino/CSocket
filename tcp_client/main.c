@@ -28,18 +28,22 @@ int main() {
   if (status < 0) {
     printf("\nConnection failed.\n");
     return -1;
+  } else {
+    // 0 -> Success
+    // -1 -> Failed
+    printf("Connection Status: %d\n", status);
   }
 
   char* client_input = malloc(sizeof(char) * 1024);
   for (;;) {
     // Send an input to the server.
     printf("(Me): ");
-    scanf("%s", client_input);
+    fgets(client_input, sizeof(client_input), stdin);
     send(client_file_descriptor, client_input, strlen(client_input), 0);
 
     // Reset the client_input variable.
     read(client_file_descriptor, client_input, sizeof(client_input) - 1);
-    printf("(Server): %s", client_input);
+    printf("(Server): %s \n", client_input);
   }
 
 

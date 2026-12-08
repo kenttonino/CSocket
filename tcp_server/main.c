@@ -16,7 +16,7 @@ int main() {
   socklen_t socket_length;
   char buffer[1024] = { 0 };
   SocketAddressV4 server_address;
-  SocketAddressV4 cli;
+  SocketAddressV4 client_address;
 
   // Socket creation.
   server_file_descriptor = socket_creation();
@@ -41,12 +41,12 @@ int main() {
   }
 
   // Accept data packet from clients.
-  socket_length = sizeof(cli);
-  client_file_descriptor = accept(server_file_descriptor, (SocketAddress*)&cli, &socket_length);
+  client_file_descriptor = accept(server_file_descriptor, (SocketAddress*)&client_address, &socket_length);
   if (client_file_descriptor < 0) {
     printf("Server accept failed. \n");
     exit(0);
   } else {
+    printf("Client File Descriptor: %d\n", client_file_descriptor);
     printf("Server accept client connection.\n");
   }
 
