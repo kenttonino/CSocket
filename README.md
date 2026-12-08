@@ -10,12 +10,12 @@
 
 ## Local Development
 
-> - Make sure you installed `GCC` and `Makefile`.
+> - Make sure you installed required tools `GCC`, `Makefile` and `Valgrind`.
 > - Below are the commands to run this project.
 
 ```bash
-# Build the tcp client & server programs.
-make build
+# Create a build directory.
+mkdir build
 
 # Run the server first.
 make run-server

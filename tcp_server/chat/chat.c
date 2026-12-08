@@ -1,12 +1,11 @@
 #include <stdio.h>
 #include <string.h>
-#include <stdlib.h>
 #include <unistd.h>
 #include "../../utils/utils.h"
 
 void chat(int client_file_descriptor) {
-  char* client_message = malloc(sizeof(char) * 1024);
-  char* server_message = malloc(sizeof(char) * 1024);
+  static char client_message[1024];
+  static char server_message[1024];
 
   for (;;) {
     // Read the message of TCP client.
@@ -25,7 +24,4 @@ void chat(int client_file_descriptor) {
     memset(client_message, 0, sizeof(char) * 1024);
     memset(server_message, 0, sizeof(char) * 1024);
   }
-
-  free(client_message);
-  free(server_message);
 }

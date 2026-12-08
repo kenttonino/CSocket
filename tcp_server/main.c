@@ -12,7 +12,6 @@
 int main() {
   int server_file_descriptor;
   int client_file_descriptor;
-  socklen_t socket_length;
   SocketAddressV4 server_address;
   SocketAddressV4 client_address;
 
@@ -39,6 +38,7 @@ int main() {
   }
 
   // Accept data packet from clients.
+  socklen_t socket_length = sizeof(client_address);
   client_file_descriptor = accept(server_file_descriptor, (SocketAddress*)&client_address, &socket_length);
   if (client_file_descriptor < 0) {
     printf("Server accept failed.");
