@@ -10,8 +10,9 @@ SOURCE_GLOBAL = ${wildcard ./utils/*.c}
 # Source files and headers for TCP Client #
 # --------------------------------------- #
 build-client:
-	${CXX} ${WARNINGS} ./tcp_client/main.c -o ./build/tcp_client
+	${CXX} ${WARNINGS} ${HEADERS_GLOBAL} ./tcp_client/main.c ${SOURCE_GLOBAL} -o ./build/tcp_client
 run-client: build-client
+	clear
 	./build/tcp_client
 
 # ---------------------------------------- #
@@ -22,4 +23,5 @@ SOURCE_TCP_SERVER = ${SOURCE_GLOBAL} ${wildcard ./tcp_server/socket/*.c} ${wildc
 build-server:
 	${CXX} ${WARNINGS} ${HEADERS_TCP_SERVER} ./tcp_server/main.c ${SOURCE_TCP_SERVER} -o ./build/tcp_server
 run-server: build-server
+	clear
 	./build/tcp_server
