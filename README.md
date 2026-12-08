@@ -1,7 +1,6 @@
 ## Description
 
 > - Learning Socket programming in C.
-> - I based this implementation online, you can refer on the [docs](./docs).
 
 <br />
 <br />
@@ -11,12 +10,13 @@
 
 ## Local Development
 
-> - Make sure you installed `GCC` and `Makefile`.
+> - Just a heads up, I'm using Debian Linux during the development and testing of this project.
+> - Make sure you installed required tools `GCC`, `Makefile` and `Valgrind`.
 > - Below are the commands to run this project.
 
 ```bash
-# Build the tcp client & server programs.
-make build
+# Create a build directory.
+mkdir build
 
 # Run the server first.
 make run-server

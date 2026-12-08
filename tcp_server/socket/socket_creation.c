@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/socket.h>
+#include "../../utils/utils.h"
 
 int socket_creation(void) {
   int socket_file_descriptor;
@@ -13,7 +14,7 @@ int socket_creation(void) {
     printf("Socket failed creation. \n");
     exit(0);
   } else {
-    printf("Socket created succesfully. \n");
+    log_info("Socket created successfully.");
   }
 
   return socket_file_descriptor;
